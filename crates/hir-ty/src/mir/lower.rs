@@ -375,10 +375,10 @@ impl<'a, 'db> MirLowerCtx<'a, 'db> {
     ) -> Result<'db, Option<BasicBlockId>> {
         match &self.store[expr_id] {
             Expr::OffsetOf(_) => {
-                not_supported!("builtin#offset_of")
+                not_supported!("k#offset_of")
             }
             Expr::InlineAsm(_) => {
-                not_supported!("builtin#asm")
+                not_supported!("k#asm")
             }
             Expr::Missing => {
                 if let Some(f) = self.owner.as_function() {
@@ -2252,10 +2252,6 @@ pub fn lower_body_to_mir<'db>(
     }
 }
 
-/// # Parameters
-/// - `is_root`: `true` when `root_expr` is the body's top-level expression (picks
-///   bindings with no owner); `false` when lowering an inline const or anonymous
-///   const (picks bindings owned by `root_expr`).
 pub fn lower_to_mir_with_store<'db>(
     db: &'db dyn HirDatabase,
     owner: InferBodyId<'db>,
